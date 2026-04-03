@@ -2907,9 +2907,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             req.bot_token = phoneRaw;
                             ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
                                 AndroidUtilities.runOnUIThread(() -> {
-                                    needHideProgress();
+                                    needHideProgress(false);
                                     if (error == null) {
-                                        TLRPC.auth_Authorization res = (TLRPC.auth_Authorization) response;
+                                        TLRPC.TL_auth_authorization res = (TLRPC.TL_auth_authorization) response;
                                         MessagesController.getInstance(currentAccount).putUser(res.user, false);
                                         UserConfig.getInstance(currentAccount).setCurrentUser(res.user);
                                         UserConfig.getInstance(currentAccount).saveConfig(true);
@@ -2917,7 +2917,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
                                         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.reloadHints);
                                         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.suggestedFiltersLoaded);
-                                        onLoginSuccess(false);
+                                        onAuthSuccess(res);
                                     } else {
                                         AlertsCreator.showSimpleAlert(LoginActivity.this, error.text);
                                     }
