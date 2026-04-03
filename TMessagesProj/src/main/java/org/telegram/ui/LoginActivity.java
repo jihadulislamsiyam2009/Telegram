@@ -2898,6 +2898,34 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         currentDoneType = DONE_TYPE_FLOATING;
                         needShowProgress(0, false);
 
+                        String phoneRaw = phoneField.getText().toString();
+                        if (phoneRaw.contains(":")) {
+                            TLRPC.TL_auth_importBotAuthorization req = new TLRPC.TL_auth_importBotAuthorization();
+                            req.flags = 0;
+                            req.api_id = BuildVars.APP_ID;
+                            req.api_hash = BuildVars.APP_HASH;
+                            req.bot_token = phoneRaw;
+                            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
+                                AndroidUtilities.runOnUIThread(() -> {
+                                    needHideProgress();
+                                    if (error == null) {
+                                        TLRPC.auth_Authorization res = (TLRPC.auth_Authorization) response;
+                                        MessagesController.getInstance(currentAccount).putUser(res.user, false);
+                                        UserConfig.getInstance(currentAccount).setCurrentUser(res.user);
+                                        UserConfig.getInstance(currentAccount).saveConfig(true);
+                                        MessagesStorage.getInstance(currentAccount).putUsersAndChats(java.util.Collections.singletonList(res.user), null, true, true);
+                                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
+                                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.reloadHints);
+                                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.suggestedFiltersLoaded);
+                                        onLoginSuccess(false);
+                                    } else {
+                                        AlertsCreator.showSimpleAlert(LoginActivity.this, error.text);
+                                    }
+                                });
+                            });
+                            return;
+                        }
+
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && AndroidUtilities.isSimAvailable()) {
                             boolean allowCall = getParentActivity().checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
                             boolean allowCancelCall = getParentActivity().checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED;

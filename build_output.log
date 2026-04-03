@@ -1,0 +1,138 @@
+
+> Configure project :TMessagesProj
+WARNING: The option setting 'android.defaults.buildfeatures.buildconfig=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 9.0 of the Android Gradle plugin.
+To keep using this feature, add the following to your module-level build.gradle files:
+    android.buildFeatures.buildConfig = true
+or from Android Studio, click: `Refactor` > `Migrate BuildConfig to Gradle Build Files`.
+
+> Configure project :TMessagesProj_AppHuawei
+--W- Build Environment: AGConnect plugin version is: 1.9.1.301, Gradle version is: 8.7, Android Plugin version is: 8.6.1
+--I- Using the AGConnect-Config file: /app/TMessagesProj_AppHuawei/agconnect-services.json
+--W- The variant: afatDebug, Use the json file: /app/TMessagesProj_AppHuawei/agconnect-services.json
+--I- Using the AGConnect-Config file: /app/TMessagesProj_AppHuawei/agconnect-services.json
+--W- The variant: afatRelease, Use the json file: /app/TMessagesProj_AppHuawei/agconnect-services.json
+
+> Task :TMessagesProj_AppStandalone:preBuild UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:preAfatStandaloneBuild UP-TO-DATE
+> Task :TMessagesProj:checkVisibility
+> Task :TMessagesProj:preBuild
+> Task :TMessagesProj:preStandaloneBuild
+> Task :TMessagesProj:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :TMessagesProj:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :TMessagesProj:configureCMakeRelWithDebInfo[armeabi-v7a]
+> Task :TMessagesProj:buildCMakeRelWithDebInfo[armeabi-v7a]
+> Task :TMessagesProj:configureCMakeRelWithDebInfo[x86]
+> Task :TMessagesProj:buildCMakeRelWithDebInfo[x86]
+> Task :TMessagesProj:configureCMakeRelWithDebInfo[x86_64]
+> Task :TMessagesProj_AppStandalone:mergeAfatStandaloneJniLibFolders UP-TO-DATE
+> Task :TMessagesProj:buildCMakeRelWithDebInfo[x86_64]
+> Task :TMessagesProj:mergeStandaloneJniLibFolders UP-TO-DATE
+> Task :TMessagesProj:mergeStandaloneNativeLibs UP-TO-DATE
+> Task :TMessagesProj:copyStandaloneJniLibsProjectOnly UP-TO-DATE
+> Task :TMessagesProj:prepareStandaloneArtProfile UP-TO-DATE
+> Task :TMessagesProj:generateStandaloneBuildConfig UP-TO-DATE
+> Task :TMessagesProj:generateStandaloneResValues UP-TO-DATE
+> Task :TMessagesProj:generateStandaloneResources UP-TO-DATE
+> Task :TMessagesProj:processStandaloneGoogleServices UP-TO-DATE
+> Task :TMessagesProj:packageStandaloneResources UP-TO-DATE
+> Task :TMessagesProj:parseStandaloneLocalResources UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:checkAfatStandaloneDuplicateClasses UP-TO-DATE
+> Task :TMessagesProj:generateStandaloneRFile UP-TO-DATE
+> Task :TMessagesProj:javaPreCompileStandalone UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:mergeAfatStandaloneArtProfile UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:expandAfatStandaloneL8ArtProfileWildcards UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:generateAfatStandaloneBuildConfig UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:javaPreCompileAfatStandalone UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:generateAfatStandaloneResValues UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:processAfatStandaloneGoogleServices UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:mapAfatStandaloneSourceSetPaths UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:generateAfatStandaloneResources UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:mergeAfatStandaloneResources UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:createAfatStandaloneCompatibleScreenManifests UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:extractDeepLinksAfatStandalone UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:extractProguardFiles UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:processAfatStandaloneJavaRes NO-SOURCE
+> Task :TMessagesProj_AppStandalone:mergeAfatStandaloneStartupProfile UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:mergeAfatStandaloneShaders UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:compileAfatStandaloneShaders NO-SOURCE
+> Task :TMessagesProj_AppStandalone:generateAfatStandaloneAssets UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:extractAfatStandaloneVersionControlInfo UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:collectAfatStandaloneDependencies UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:sdkAfatStandaloneDependencyData UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:validateSigningAfatStandalone UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:writeAfatStandaloneAppMetadata UP-TO-DATE
+> Task :TMessagesProj_AppStandalone:writeAfatStandaloneSigningConfigVersions UP-TO-DATE
+
+> Task :TMessagesProj:compileStandaloneJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+
+> Task :TMessagesProj_AppStandalone:mergeAfatStandaloneNativeLibs
+> Task :TMessagesProj_AppStandalone:stripAfatStandaloneDebugSymbols
+> Task :TMessagesProj_AppStandalone:extractAfatStandaloneNativeDebugMetadata
+> Task :TMessagesProj_AppStandalone:mergeAfatStandaloneNativeDebugMetadata
+
+> Task :TMessagesProj:compileStandaloneJavaWithJavac
+/app/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java:2910: error: no suitable method found for needHideProgress(no arguments)
+                                    needHideProgress();
+                                    ^
+    method LoginActivity.needHideProgress(boolean) is not applicable
+      (actual and formal argument lists differ in length)
+    method LoginActivity.needHideProgress(boolean,boolean) is not applicable
+      (actual and formal argument lists differ in length)
+/app/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java:2913: error: cannot find symbol
+                                        MessagesController.getInstance(currentAccount).putUser(res.user, false);
+                                                                                                  ^
+  symbol:   variable user
+  location: variable res of type auth_Authorization
+/app/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java:2914: error: cannot find symbol
+                                        UserConfig.getInstance(currentAccount).setCurrentUser(res.user);
+                                                                                                 ^
+  symbol:   variable user
+  location: variable res of type auth_Authorization
+/app/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java:2916: error: cannot find symbol
+                                        MessagesStorage.getInstance(currentAccount).putUsersAndChats(java.util.Collections.singletonList(res.user), null, true, true);
+                                                                                                                                            ^
+  symbol:   variable user
+  location: variable res of type auth_Authorization
+/app/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java:2920: error: cannot find symbol
+                                        onLoginSuccess(false);
+                                        ^
+  symbol: method onLoginSuccess(boolean)
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+5 errors
+3 warnings
+
+> Task :TMessagesProj:compileStandaloneJavaWithJavac FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':TMessagesProj:compileStandaloneJavaWithJavac'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.7/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 34s
+48 actionable tasks: 14 executed, 34 up-to-date
