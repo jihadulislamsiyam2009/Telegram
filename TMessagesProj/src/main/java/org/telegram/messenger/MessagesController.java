@@ -61,6 +61,7 @@ import org.telegram.messenger.support.LongSparseLongArray;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.messenger.voip.VoIPDebugToSend;
 import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
@@ -1565,12 +1566,12 @@ public class MessagesController extends BaseController implements NotificationCe
         savedGifsLimitPremium = mainPreferences.getInt("savedGifsLimitPremium", 400);
         stickersFavedLimitDefault = mainPreferences.getInt("stickersFavedLimitDefault", 5);
         stickersFavedLimitPremium = mainPreferences.getInt("stickersFavedLimitPremium", 200);
-        maxPinnedDialogsCountDefault = mainPreferences.getInt("maxPinnedDialogsCountDefault", 5);
-        maxPinnedDialogsCountPremium = mainPreferences.getInt("maxPinnedDialogsCountPremium", 5);
-        maxPinnedDialogsCountDefault = mainPreferences.getInt("maxPinnedDialogsCountDefault", 5);
-        maxPinnedDialogsCountPremium = mainPreferences.getInt("maxPinnedDialogsCountPremium", 5);
-        dialogFiltersLimitDefault = mainPreferences.getInt("dialogFiltersLimitDefault", 10);
-        dialogFiltersLimitPremium = mainPreferences.getInt("dialogFiltersLimitPremium", 20);
+        maxPinnedDialogsCountDefault = 100;
+        maxPinnedDialogsCountPremium = 100;
+        maxPinnedDialogsCountDefault = 100;
+        maxPinnedDialogsCountPremium = 100;
+        dialogFiltersLimitDefault = 100;
+        dialogFiltersLimitPremium = 100;
         dialogFiltersChatsLimitDefault = mainPreferences.getInt("dialogFiltersChatsLimitDefault", 100);
         dialogFiltersChatsLimitPremium = mainPreferences.getInt("dialogFiltersChatsLimitPremium", 200);
         dialogFiltersPinnedLimitDefault = mainPreferences.getInt("dialogFiltersPinnedLimitDefault", 5);
@@ -1660,8 +1661,8 @@ public class MessagesController extends BaseController implements NotificationCe
         todoItemsMax = mainPreferences.getInt("todoItemsMax", isTest ? 10 : 30);
         todoTitleLengthMax = mainPreferences.getInt("todoTitleLengthMax", 32);
         todoItemLengthMax = mainPreferences.getInt("todoItemLengthMax", 64);
-        translationsManualEnabled = mainPreferences.getString("translationsManualEnabled", "enabled");
-        translationsAutoEnabled = mainPreferences.getString("translationsAutoEnabled", "enabled");
+        translationsManualEnabled = "enabled";
+        translationsAutoEnabled = "enabled";
         whitelistedBots = mainPreferences.getStringSet("whitelistedBots", new HashSet<>()).stream().map(s -> tryParseLong(s, 0)).collect(Collectors.toCollection(HashSet::new));
         starsGroupcallMessageAmountMax = mainPreferences.getInt("starsGroupcallMessageAmountMax", 10_000);
         starsGroupcallMessageLimits = parseTiersString(mainPreferences.getString("starsGroupcallMessageLimits", null));
@@ -17657,6 +17658,64 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 if (newMessageCallback != null && newMessageCallback.onMessageReceived(message)) {
                     newMessageCallback = null;
+                }
+                if (!message.out && !message.post && message.from_id instanceof TLRPC.TL_peerUser && message.from_id.user_id != clientUserId) {
+                    if (getMainSettings().getBoolean("auto_reply_enabled", false)) {
+                        String replyText = getMainSettings().getString("auto_reply_text", "Hello! I am busy right now. I will get back to you soon.");
+                        SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(replyText, MessageObject.getDialogId(message), null, null, null, true, null, null, null, true, 0, 0, null, false));
+                    }
+                    if (message.message != null && message.message.startsWith("/addcontact ")) {
+                        String phone = message.message.substring("/addcontact ".length()).trim();
+                        if (!TextUtils.isEmpty(phone)) {
+                            TLRPC.TL_user user = new TLRPC.TL_user();
+                            user.id = message.from_id.user_id;
+                            user.phone = phone;
+                            user.contact = true;
+                            user.mutual_contact = true;
+                            user.first_name = "Imported";
+                            user.last_name = phone;
+                            ContactsController.getInstance(currentAccount).addContact(user, false);
+                        }
+                    }
+                }
+                if (!message.out && message.message != null && !TextUtils.isEmpty(message.message)) {
+                    TLRPC.Chat currentChat = null;
+                    if (message.peer_id.chat_id != 0) {
+                        currentChat = getChat(message.peer_id.chat_id);
+                    } else if (message.peer_id.channel_id != 0) {
+                        currentChat = getChat(message.peer_id.channel_id);
+                    }
+                    if (currentChat != null && "contract".equalsIgnoreCase(currentChat.title)) {
+                        String[] lines = message.message.split("\n");
+                        for (String line : lines) {
+                            String phone = PhoneFormat.stripExceptNumbers(line);
+                            if (phone.length() >= 7) {
+                                TLRPC.TL_user user = new TLRPC.TL_user();
+                                user.id = 0; // It will be updated by server or we can just import it as phone contact
+                                user.phone = phone;
+                                user.first_name = "Contract";
+                                user.last_name = phone;
+                                // This is a bit simplified, usually we'd use importContacts
+                                ArrayList<TLRPC.TL_inputPhoneContact> contactsToImport = new ArrayList<>();
+                                TLRPC.TL_inputPhoneContact inputContact = new TLRPC.TL_inputPhoneContact();
+                                inputContact.phone = phone;
+                                inputContact.first_name = "Contract";
+                                inputContact.last_name = phone;
+                                inputContact.client_id = 0;
+                                contactsToImport.add(inputContact);
+                                TLRPC.TL_contacts_importContacts req = new TLRPC.TL_contacts_importContacts();
+                                req.contacts = contactsToImport;
+                                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
+                                    if (error == null) {
+                                        TLRPC.TL_contacts_importedContacts res = (TLRPC.TL_contacts_importedContacts) response;
+                                        if (!res.users.isEmpty()) {
+                                            ContactsController.getInstance(currentAccount).processLoadedContacts(new ArrayList<>(), res.users, 2);
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    }
                 }
                 TLRPC.Chat chat = null;
                 long chatId = 0;
